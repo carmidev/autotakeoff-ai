@@ -441,7 +441,7 @@ ALTER TABLE public.tabulador_partidas ENABLE ROW LEVEL SECURITY;</code></pre>
   <script>
     lucide.createIcons();
 
-    const DEFAULT_API_KEY = atob("QUl6YVN5QjFwakhFY0x6TmR5QU1YMjI4Q1RQeFlnY1VVSGJMVVMw");
+    const DEFAULT_API_KEY = ""; // Sin clave en el front: cada usuario pega la suya
 
     // Tabulador de partidas por defecto con precios USD
     const DEFAULT_PRICES = {
@@ -700,6 +700,11 @@ CREATE TABLE IF NOT EXISTS public.tabulador_partidas (
 
       if (!state.fileBase64) {
         showError("Por favor selecciona un archivo PDF o Imagen de plano primero.");
+        return;
+      }
+
+      if (!state.apiKey) {
+        showError("Pega tu clave de Gemini en el campo de arriba para analizar el plano.");
         return;
       }
 
